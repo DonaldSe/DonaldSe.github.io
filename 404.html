@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found</title>
+  <script>
+    // GitHub Pages has no rewrites for single-page apps: send WorkSchool deep links back to the app.
+    if (location.pathname.startsWith('/workschool/')) location.replace('/workschool/');
+  </script>
+  <style>
+    body { margin: 0; padding: 48px 20px; background: #0d1117; color: #e6edf3; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: #00d4ff; }
+  </style>
+</head>
+<body>
+  <p>Page not found. <a href="/">Back to the projects</a></p>
+</body>
+</html>

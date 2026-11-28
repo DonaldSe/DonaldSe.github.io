@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Neuro - Learning Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass-panel">
+            <h1>DEEP<span class="highlight">NEURO</span></h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="label">EPOCH</span>
+                    <span class="value" id="epoch-display">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">LOSS</span>
+                    <span class="value" id="loss-display">0.0000</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">LEARNING RATE</span>
+                    <span class="value">0.05</span>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="toggle-btn" class="btn primary">INITIALIZE</button>
+                <button id="reset-btn" class="btn secondary">RESET</button>
+            </div>
+        </header>
+
+        <main class="vis-container">
+            <div class="canvas-wrapper network-view glass-panel">
+                <h2>NEURAL TOPOLOGY</h2>
+                <canvas id="network-canvas"></canvas>
+            </div>
+            <div class="canvas-wrapper data-view glass-panel">
+                <h2>DECISION BOUNDARY</h2>
+                <canvas id="data-canvas"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/brain.js"></script>
+    <script src="js/vis.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
