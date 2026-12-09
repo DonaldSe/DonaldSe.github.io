@@ -121,6 +121,13 @@
   }
   footer a { color: var(--accent); }
 
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .card.small img { aspect-ratio: 800 / 500; }
+  .card.small .body { padding: 16px 18px 18px; }
+  .card.small h3 { font-size: 17px; }
+  .card.small p { font-size: 14px; margin-bottom: 12px; }
+
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
   @media (max-width: 560px) {
     header { flex-wrap: wrap; padding-block: 36px 4px; }
     .card .body { padding: 18px; }
@@ -197,6 +204,50 @@
       </div>
     </div>
   </article>
+
+  <h2>School and side projects</h2>
+
+  <div class="grid">
+    <article class="card small">
+      <img src="shot-bts.png" alt="The BTS CIEL revision site: a dark home page listing six revision tools." loading="lazy" width="800" height="500">
+      <div class="body">
+        <h3>BTS CIEL revision</h3>
+        <p>Revision site for the physics part of the BTS CIEL, option B: summary sheets, quizzes and flashcards, written to match the official syllabus.</p>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="actions"><a class="btn ghost" href="https://donaldse.github.io/bts-ciel-revision/">Open</a></div>
+      </div>
+    </article>
+
+    <article class="card small">
+      <img src="shot-hairgonird.png" alt="The Hair'gonomie site: an interactive walkthrough about responsible digital practices." loading="lazy" width="800" height="500">
+      <div class="body">
+        <h3>Hair'gonomie</h3>
+        <p>CAPCOD challenge, NIRD 2025. An interactive walkthrough that explains to schools how to make their digital practices sustainable.</p>
+        <ul class="chips"><li>React</li><li>Vite</li></ul>
+        <div class="actions"><a class="btn ghost" href="https://donaldse.github.io/Hair-goNird/">Open</a></div>
+      </div>
+    </article>
+
+    <article class="card small">
+      <img src="shot-feur8bit.png" alt="Feur 8bit: the same project in an arcade skin, with a score, lives and a level counter." loading="lazy" width="800" height="500">
+      <div class="body">
+        <h3>Feur 8bit</h3>
+        <p>The same NIRD project rebuilt as an arcade machine: visible pixels, a reduced palette, a retro font and a score bar, with the content left intact.</p>
+        <ul class="chips"><li>TypeScript</li><li>Angular</li></ul>
+        <div class="actions"><a class="btn ghost" href="https://donaldse.github.io/Feur-8bit/">Open</a></div>
+      </div>
+    </article>
+
+    <article class="card small">
+      <img src="shot-calculatrice.png" alt="The calculator: a dark keypad with digits, operators and a result line." loading="lazy" width="800" height="500">
+      <div class="body">
+        <h3>Calculator</h3>
+        <p>A calculator with a full keypad, percentages and digit-by-digit deletion. Plain JavaScript, no library.</p>
+        <ul class="chips"><li>JavaScript</li><li>No library</li></ul>
+        <div class="actions"><a class="btn ghost" href="https://donaldse.github.io/Calculatrice/">Open</a></div>
+      </div>
+    </article>
+  </div>
 
   <footer>
     These are compiled builds. The source code of these projects is private.
