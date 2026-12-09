@@ -1,28 +1,213 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Donald Se: projects</title>
-  <style>
-    body { margin: 0; padding: 48px 20px; background: #0d1117; color: #e6edf3; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { max-width: 680px; margin: 0 auto; }
-    h1 { color: #c77dff; font-size: 28px; margin: 0 0 4px; }
-    .muted { color: #8b949e; margin-top: 0; }
-    a { color: #00d4ff; }
-    li { margin: 14px 0; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donald Se · Projects</title>
+<meta name="description" content="Playable builds of Donald Se's projects: a neural network written from scratch, a browser study workspace and a speech-to-text tool.">
+<meta property="og:title" content="Donald Se · Projects">
+<meta property="og:description" content="Playable builds of a neural network written from scratch, a browser study workspace and a speech-to-text tool.">
+<meta property="og:image" content="https://donaldse.github.io/shot-deep-neuro.png">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --line: #dfe3e8;
+    --text: #1b1f24;
+    --muted: #5b6673;
+    --accent: #0a6cff;
+    --accent-2: #7b2ff7;
+    --shadow: 0 1px 2px rgba(16, 22, 30, .08), 0 8px 24px rgba(16, 22, 30, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --panel: #151b24;
+      --line: #263040;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --accent: #00d4ff;
+      --accent-2: #c77dff;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 28px rgba(0, 0, 0, .35);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --panel: #151b24;
+    --line: #263040;
+    --text: #e6edf3;
+    --muted: #94a3b8;
+    --accent: #00d4ff;
+    --accent-2: #c77dff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 28px rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 20px 72px;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+
+  header { display: flex; align-items: flex-start; gap: 16px; padding-block: 56px 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(28px, 5vw, 40px); letter-spacing: -.02em; }
+  h1 span { color: var(--accent); }
+  .tagline { margin: 0 0 18px; color: var(--muted); max-width: 58ch; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a {
+    display: inline-block; padding: 7px 14px; border: 1px solid var(--line);
+    border-radius: 999px; color: var(--text); text-decoration: none; font-size: 14px;
+    background: var(--panel); transition: border-color .15s, color .15s;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+  #theme {
+    margin-left: auto; flex: none; width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    font-size: 17px; cursor: pointer; line-height: 1;
+  }
+  #theme:hover { border-color: var(--accent); }
+
+  h2 {
+    margin: 48px 0 18px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+  }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; margin-bottom: 26px; box-shadow: var(--shadow);
+  }
+  .card img {
+    display: block; width: 100%; height: auto; aspect-ratio: 1100 / 688;
+    object-fit: cover; object-position: top center; border-bottom: 1px solid var(--line);
+    background: #0d1117;
+  }
+  .card .body { padding: 22px 24px 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.01em; }
+  .card p { margin: 0 0 16px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .chips li {
+    font-size: 12px; padding: 3px 9px; border-radius: 6px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 9px 17px; border-radius: 9px; text-decoration: none;
+    font-size: 14px; font-weight: 600; border: 1px solid transparent;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06080c;
+  }
+  .btn.ghost { background: none; border-color: var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .size { align-self: center; font-size: 13px; color: var(--muted); }
+
+  footer {
+    margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 14px;
+  }
+  footer a { color: var(--accent); }
+
+  @media (max-width: 560px) {
+    header { flex-wrap: wrap; padding-block: 36px 4px; }
+    .card .body { padding: 18px; }
+  }
+</style>
 </head>
 <body>
-  <main>
-    <h1>Donald Se</h1>
-    <p class="muted">Compiled builds of my projects. The source code is private.</p>
-    <ul>
-      <li><a href="deep-neuro/">Deep Neuro</a>: a neural network written from scratch in JavaScript. One page shows the network and its decision boundary while it trains. The other recognizes digits you draw.</li>
-      <li><a href="workschool/">WorkSchool</a>: a study workspace built with Angular, with rich-text documents, a drawing canvas and a Python runner. Your data stays in your browser.</li>
-      <li><a href="https://github.com/DonaldSe/DonaldSe.github.io/releases/latest">Transcription-vocal</a>: live speech-to-text from your microphone, in French, with faster-whisper running on the CPU. Windows download.</li>
-    </ul>
-    <p><a href="https://github.com/DonaldSe">GitHub profile</a></p>
-  </main>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Donald <span>Se</span></h1>
+      <p class="tagline">
+        Computer science student at IUT de Paris. Below are playable builds of my projects:
+        open them in the browser, no install needed.
+      </p>
+      <nav class="links">
+        <a href="https://github.com/DonaldSe">GitHub</a>
+        <a href="https://www.linkedin.com/in/donald-se-ba11b4260/">LinkedIn</a>
+        <a href="mailto:donaldse175@gmail.com">Email</a>
+      </nav>
+    </div>
+    <button id="theme" type="button" aria-label="Switch between light and dark">◐</button>
+  </header>
+
+  <h2>Projects</h2>
+
+  <article class="card">
+    <img src="shot-deep-neuro.png" alt="The Deep Neuro page after 723 training steps: the network on the left, the decision boundary it learned on the right." loading="lazy" width="1100" height="688">
+    <div class="body">
+      <h3>Deep Neuro</h3>
+      <p>
+        A feed-forward neural network written from scratch, with backpropagation. Watch it
+        learn live: the left panel draws the weights, the right one draws the boundary it
+        separates the two classes with. A second page recognizes digits you draw with the
+        mouse, and you can correct it when it gets one wrong.
+      </p>
+      <ul class="chips"><li>JavaScript</li><li>Canvas</li><li>No library</li></ul>
+      <div class="actions">
+        <a class="btn" href="deep-neuro/">Open the visualizer</a>
+        <a class="btn ghost" href="deep-neuro/digit.html">Digit recognizer</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <img src="shot-workschool.png" alt="The WorkSchool workspace: a document list on the left, a rich-text editor with its toolbar on the right." loading="lazy" width="1100" height="688">
+    <div class="body">
+      <h3>WorkSchool</h3>
+      <p>
+        A study workspace that runs entirely in the browser: rich-text documents, a drawing
+        canvas and a Python runner built on Pyodide in a Web Worker. Nothing is sent anywhere.
+        Your documents stay in your browser and can be exported as a JSON file.
+      </p>
+      <ul class="chips"><li>Angular</li><li>TypeScript</li><li>Pyodide</li></ul>
+      <div class="actions">
+        <a class="btn" href="workschool/">Open the app</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="body">
+      <h3>Transcription-vocal</h3>
+      <p>
+        Live speech-to-text from your microphone, for French speech. Audio is cut into short
+        chunks and transcribed on the CPU with faster-whisper, so it needs no graphics card.
+        The text lands in a file as you speak.
+      </p>
+      <ul class="chips"><li>Python</li><li>faster-whisper</li><li>Windows</li></ul>
+      <div class="actions">
+        <a class="btn" href="https://github.com/DonaldSe/DonaldSe.github.io/releases/latest">Download for Windows</a>
+        <span class="size">131 MB · unsigned app, Windows will ask you to confirm</span>
+      </div>
+    </div>
+  </article>
+
+  <footer>
+    These are compiled builds. The source code of these projects is private.
+    More on my <a href="https://github.com/DonaldSe">GitHub profile</a>.
+  </footer>
+
+</div>
+
+<script>
+  // Remember the choice per visitor; storage can throw in a private window.
+  const root = document.documentElement, btn = document.getElementById('theme');
+  const read = () => { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
+  const saved = read();
+  if (saved) root.dataset.theme = saved;
+  btn.addEventListener('click', () => {
+    const dark = getComputedStyle(root).colorScheme.includes('dark');
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+</script>
 </body>
 </html>
