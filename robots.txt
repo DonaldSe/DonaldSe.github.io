@@ -1,3 +1,8 @@
 User-agent: *
 Allow: /
+
+# Le CV reste prive tant qu'il n'est pas relu. La page porte une balise noindex ;
+# un PDF ne peut pas en porter, donc on interdit sa lecture par les robots.
+Disallow: /cv-donald-se.pdf
+
 Sitemap: https://donaldse.github.io/sitemap.xml
