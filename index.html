@@ -121,6 +121,8 @@
   }
   footer a { color: var(--accent); }
 
+  .howto { font-size: 14px; border-left: 2px solid var(--accent); padding-left: 12px; }
+  .howto code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
   .intro { color: var(--muted); max-width: 62ch; margin: -6px 0 20px; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .card.small img { aspect-ratio: 800 / 500; }
@@ -182,6 +184,11 @@
         A study workspace that runs entirely in the browser: rich-text documents, a drawing
         canvas and a Python runner built on Pyodide in a Web Worker. Nothing is sent anywhere.
         Your documents stay in your browser and can be exported as a JSON file.
+      </p>
+      <p class="howto">
+        To try Python: press <b>+</b> to create a document, then <b>Notebook (Python)</b> in the
+        toolbar, type <code>print(6*7)</code> and press <b>Run</b>. The first run downloads the
+        Python runtime, so give it a few seconds.
       </p>
       <ul class="chips"><li>Angular</li><li>TypeScript</li><li>Pyodide</li></ul>
       <div class="actions">
