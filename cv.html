@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Donald Se · CV</title>
+<style>
+  :root {
+    --encre: #16191d;
+    --gris: #5b6673;
+    --trait: #d9dee5;
+    --accent: #0a6cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 20px 60px;
+    background: #eef0f3;
+    color: var(--encre);
+    font: 14px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px 44px 44px;
+    border-radius: 6px;
+    box-shadow: 0 2px 16px rgba(16, 22, 30, .1);
+  }
+
+  header { border-bottom: 2px solid var(--encre); padding-bottom: 14px; margin-bottom: 22px; }
+  h1 { margin: 0 0 2px; font-size: 30px; letter-spacing: -.02em; }
+  .role { margin: 0 0 10px; color: var(--accent); font-weight: 600; }
+  .contact { margin: 0; color: var(--gris); font-size: 13px; }
+  .contact a { color: var(--gris); }
+
+  h2 {
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gris); margin: 26px 0 10px; font-weight: 700;
+  }
+  .ligne { display: flex; gap: 18px; align-items: baseline; margin-bottom: 12px; }
+  .date { flex: 0 0 108px; color: var(--gris); font-size: 12.5px; }
+  .corps { flex: 1; min-width: 0; }
+  .corps strong { display: block; }
+  .corps span { color: var(--gris); }
+  ul { margin: 5px 0 0; padding-left: 18px; color: var(--gris); }
+  li { margin-bottom: 2px; }
+
+  .grille { display: grid; grid-template-columns: 110px 1fr; gap: 6px 16px; }
+  .grille dt { color: var(--gris); font-size: 12.5px; }
+  .grille dd { margin: 0; }
+  .note {
+    margin-top: 28px; padding: 12px 14px; border-left: 3px solid #e0a800;
+    background: #fff8e1; font-size: 12.5px; color: #6b5800; border-radius: 0 4px 4px 0;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11.5px; }
+    .page { box-shadow: none; max-width: none; padding: 0; }
+    .note { display: none; }
+    h2 { margin-top: 16px; }
+    a { color: inherit; text-decoration: none; }
+  }
+  @media (max-width: 560px) {
+    .page { padding: 24px 20px; }
+    .ligne { display: block; }
+    .date { margin-bottom: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Donald Se</h1>
+    <p class="role">Étudiant en BUT Informatique 3<sup>e</sup> année · recherche une alternance</p>
+    <p class="contact">
+      Île-de-France, France ·
+      <a href="mailto:donaldse175@gmail.com">donaldse175@gmail.com</a> ·
+      <a href="https://github.com/DonaldSe">github.com/DonaldSe</a> ·
+      <a href="https://www.linkedin.com/in/donald-se-ba11b4260/">LinkedIn</a> ·
+      <a href="https://donaldse.github.io">donaldse.github.io</a>
+    </p>
+  </header>
+
+  <h2>Formation</h2>
+  <div class="ligne">
+    <div class="date">en cours</div>
+    <div class="corps">
+      <strong>BUT Informatique, 3<sup>e</sup> année — parcours Réalisation d'applications</strong>
+      <span>IUT de Paris, Université Paris Cité. Classé dans le premier tiers d'une promotion de 170.</span>
+    </div>
+  </div>
+  <div class="ligne">
+    <div class="date">avant le BUT</div>
+    <div class="corps">
+      <strong>Baccalauréat professionnel SN RISC, mention Très Bien</strong>
+      <span>Systèmes numériques, option réseaux informatiques et systèmes communicants.</span>
+    </div>
+  </div>
+
+  <h2>Expérience</h2>
+  <div class="ligne">
+    <div class="date">2026</div>
+    <div class="corps">
+      <strong>Stage en développement et conception d'applications — Sine Qua Non</strong>
+    </div>
+  </div>
+
+  <h2>Infrastructure et automatisation</h2>
+  <p style="margin:0 0 10px;color:var(--gris)">Projets personnels, hébergés sur mes propres serveurs. Dépôts privés.</p>
+  <ul style="margin-top:0">
+    <li><strong style="color:var(--encre)">Provisionnement multi-OS</strong> : installation et configuration automatisées d'Ubuntu, Debian, Kali, Windows et Proxmox VE, avec OpenTofu, cloud-init, Ansible, chiffrement des secrets par SOPS et age, tests Molecule.</li>
+    <li><strong style="color:var(--encre)">Orchestrateur d'images ISO</strong> : construction et déploiement d'images Linux par profil, pilotés en ligne de commande, en interface texte ou par API REST. Réécrit de Python vers Go pour livrer un binaire unique par plateforme.</li>
+    <li><strong style="color:var(--encre)">Exécuteur d'agents</strong> : binaire Go qui reçoit des messages Telegram, les route vers des agents isolés dans des conteneurs Docker, et affiche leur activité dans une console web. Déploiement par Docker Compose.</li>
+    <li><strong style="color:var(--encre)">Surveillance de coûts cloud</strong> : suivi de la facture mensuelle courante chez plusieurs hébergeurs, prévision de fin de mois, alerte au dépassement de seuil.</li>
+  </ul>
+
+  <h2>Développement</h2>
+  <ul style="margin-top:0">
+    <li><strong style="color:var(--encre)">Deep Neuro</strong> : réseau de neurones écrit à la main en JavaScript, avec rétropropagation. Visualisation de l'apprentissage et de la frontière de décision, plus une reconnaissance de chiffres dessinés à la souris, corrigeable par l'utilisateur. <a href="https://donaldse.github.io/deep-neuro/">Démo</a></li>
+    <li><strong style="color:var(--encre)">WorkSchool</strong> : espace de révision dans le navigateur (documents, dessin, exécution de Python par Pyodide dans un Web Worker). Angular et TypeScript. Aucune donnée n'est envoyée. <a href="https://donaldse.github.io/workschool/">Démo</a></li>
+    <li><strong style="color:var(--encre)">Transcription vocale</strong> : transcription de la parole en direct depuis le micro, en français, avec faster-whisper sur processeur. Python, livré en exécutable Windows.</li>
+    <li><strong style="color:var(--encre)">Site de révision BTS CIEL</strong> : fiches, quiz et cartes mémoire pour la physique, option B. <a href="https://donaldse.github.io/bts-ciel-revision/">Démo</a></li>
+    <li><strong style="color:var(--encre)">Projets d'école</strong> : IA de jeu d'échecs par Minimax, refonte du site de la Croix-Rouge en équipe (Java, méthode agile), simulation inter-VLAN sur Cisco Packet Tracer.</li>
+  </ul>
+
+  <h2>Compétences</h2>
+  <dl class="grille">
+    <dt>Langages</dt>
+    <dd>Python, TypeScript, JavaScript, Java, Shell, PowerShell, Go, Rust, C, C++, C#, PHP, SQL</dd>
+    <dt>Infrastructure</dt>
+    <dd>Docker, Kubernetes, Terraform et OpenTofu, Ansible, Proxmox, GitHub Actions, Linux (Debian, Ubuntu, Arch, Kali, Fedora)</dd>
+    <dt>Web</dt>
+    <dd>Angular, React, HTML et CSS, WordPress</dd>
+    <dt>Réseaux</dt>
+    <dd>Cisco Packet Tracer, VMware, VirtualBox, virtualisation</dd>
+    <dt>Méthode</dt>
+    <dd>Git, tests automatisés, intégration continue, revue de code</dd>
+  </dl>
+
+  <h2>Divers</h2>
+  <dl class="grille">
+    <dt>Musique</dt>
+    <dd>Dix ans de conservatoire : piano, solfège, déchiffrage</dd>
+    <dt>Échecs</dt>
+    <dd>Environ 1500 Elo</dd>
+    <dt>Depuis</dt>
+    <dd>Premier programme à dix ans, un mini-jeu de plateforme sous Unity</dd>
+  </dl>
+
+  <p class="note">
+    <strong>À relire avant diffusion.</strong> Ce CV a été rédigé à partir de tes dépôts et de tes anciennes notes.
+    À vérifier : les dates exactes (année scolaire, début et fin du stage, date de début souhaitée pour l'alternance),
+    le nom complet de ton établissement précédent, le classement dans la promotion, l'intitulé exact de ton poste de stage.
+    Cette page n'est référencée nulle part : aucun lien n'y mène, les moteurs de recherche ont l'ordre de l'ignorer.
+    Imprime-la en PDF avec Ctrl+P, ce bloc jaune ne sera pas imprimé.
+  </p>
+
+</div>
+</body>
+</html>
