@@ -64,6 +64,13 @@
   }
   .wrap { max-width: 920px; margin: 0 auto; }
 
+  /* Le contour par defaut disparait sur fond sombre : on le rend visible partout. */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
   header { display: flex; align-items: flex-start; gap: 16px; padding-block: 56px 8px; }
   h1 { margin: 0 0 6px; font-size: clamp(28px, 5vw, 40px); letter-spacing: -.02em; }
   h1 span { color: var(--accent); }
