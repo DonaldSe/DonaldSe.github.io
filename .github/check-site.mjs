@@ -107,6 +107,27 @@ console.log('3. The demos actually run');
   await ctx.close();
 }
 
+console.log('4. The GitHub profile');
+{
+  const ctx = await browser.newContext();
+  const p = await ctx.newPage();
+  const readme = await (await p.request.get('https://raw.githubusercontent.com/DonaldSe/DonaldSe/main/README.md')).text();
+  // Only the live sources: the local ./*.svg files ship with the repository.
+  const urls = [...readme.matchAll(/src="(https:\/\/[^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
+  let broken = 0;
+  for (const u of urls) {
+    const r = await p.request.get(u, { headers: { 'user-agent': 'github-camo' } });
+    if (!r.ok()) { fail(`${r.status()} ${u.slice(0, 80)}`); broken++; continue; }
+    const body = (await r.text()).slice(0, 4000);
+    if (/Something went wrong|Maximum retries exceeded|rate limit/i.test(body)) {
+      fail('error card served for ' + u.slice(0, 80));
+      broken++;
+    }
+  }
+  if (!broken) ok(urls.length + ' profile images answer and none is an error card');
+  await ctx.close();
+}
+
 console.log(bad ? `\n${bad} problem(s)` : '\nEverything passes');
 await browser.close();
 process.exit(bad ? 1 : 0);
