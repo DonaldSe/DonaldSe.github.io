@@ -121,6 +121,7 @@
   }
   footer a { color: var(--accent); }
 
+  .intro { color: var(--muted); max-width: 62ch; margin: -6px 0 20px; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .card.small img { aspect-ratio: 800 / 500; }
   .card.small .body { padding: 16px 18px 18px; }
@@ -142,7 +143,7 @@
       <h1>Donald <span>Se</span></h1>
       <p class="tagline">
         Computer science student at IUT de Paris. Below are playable builds of my projects:
-        open them in the browser, no install needed.
+        open them in the browser, no install needed. Further down: school work, then the infrastructure I run.
       </p>
       <nav class="links">
         <a href="https://github.com/DonaldSe">GitHub</a>
@@ -245,6 +246,47 @@
         <p>A calculator with a full keypad, percentages and digit-by-digit deletion. Plain JavaScript, no library.</p>
         <ul class="chips"><li>JavaScript</li><li>No library</li></ul>
         <div class="actions"><a class="btn ghost" href="https://donaldse.github.io/Calculatrice/">Open</a></div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Infrastructure work</h2>
+
+  <p class="intro">
+    These run on my own servers and live in private repositories, so there is nothing to click.
+    They are what I spend most of my time on.
+  </p>
+
+  <div class="grid">
+    <article class="card small">
+      <div class="body">
+        <h3>Multi-OS provisioning</h3>
+        <p>Automated install and configuration for Ubuntu, Debian, Kali, Windows and Proxmox VE: OpenTofu for the machines, cloud-init for first boot, Ansible for the rest, SOPS and age for the secrets, Molecule for the tests.</p>
+        <ul class="chips"><li>OpenTofu</li><li>Ansible</li><li>Proxmox</li><li>SOPS</li></ul>
+      </div>
+    </article>
+
+    <article class="card small">
+      <div class="body">
+        <h3>ISO orchestrator</h3>
+        <p>A tool that builds and deploys custom Linux images by profile (server, admin workstation, kiosk, test VM), driven from a command line, a terminal interface or a REST API. Rewritten from Python to Go so it ships as one binary per platform.</p>
+        <ul class="chips"><li>Go</li><li>Python</li><li>REST API</li></ul>
+      </div>
+    </article>
+
+    <article class="card small">
+      <div class="body">
+        <h3>Agent runner</h3>
+        <p>A single Go binary that takes messages from Telegram, routes them to named agents running in isolated Docker containers, and shows what they are doing in a live web console. Self-hosted with Docker Compose.</p>
+        <ul class="chips"><li>Go</li><li>Docker</li><li>Telegram API</li></ul>
+      </div>
+    </article>
+
+    <article class="card small">
+      <div class="body">
+        <h3>Cloud cost watch</h3>
+        <p>Follows the running monthly bill across several hosting providers, forecasts the end of month, and raises an alert when a threshold is crossed. Built around one adapter per provider.</p>
+        <ul class="chips"><li>Python</li><li>Hetzner</li><li>OVH</li></ul>
       </div>
     </article>
   </div>
