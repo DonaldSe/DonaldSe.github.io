@@ -121,6 +121,7 @@
   }
   footer a { color: var(--accent); }
 
+  .cta { display: inline-block; font-size: 14px; font-weight: 600; color: var(--accent); border: 1px dashed var(--accent); border-radius: 8px; padding: 6px 12px; margin: 0 0 16px; }
   .howto { font-size: 14px; border-left: 2px solid var(--accent); padding-left: 12px; }
   .howto code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
   .intro { color: var(--muted); max-width: 62ch; margin: -6px 0 20px; }
@@ -147,6 +148,7 @@
         Computer science student at IUT de Paris. Below are playable builds of my projects:
         open them in the browser, no install needed. Further down: school work, then the infrastructure I run.
       </p>
+      <p class="cta">Open to an apprenticeship (alternance) in software development or infrastructure.</p>
       <nav class="links">
         <a href="https://github.com/DonaldSe">GitHub</a>
         <a href="https://www.linkedin.com/in/donald-se-ba11b4260/">LinkedIn</a>
@@ -182,8 +184,9 @@
       <h3>WorkSchool</h3>
       <p>
         A study workspace that runs entirely in the browser: rich-text documents, a drawing
-        canvas and a Python runner built on Pyodide in a Web Worker. Nothing is sent anywhere.
-        Your documents stay in your browser and can be exported as a JSON file.
+        canvas and a Python runner built on Pyodide in a Web Worker. Nothing you write is sent
+        anywhere: the page makes no upload at all. Your documents stay in your browser and
+        can be exported as a JSON file.
       </p>
       <p class="howto">
         To try Python: press <b>+</b> to create a document, then <b>Notebook (Python)</b> in the
